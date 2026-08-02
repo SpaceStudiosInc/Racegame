@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://byw51aivudoym"]
+
+[ext_resource type="Script" uid="uid://cvxru3135jgst" path="res://script/achievements_ui.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://ubbnfvxe4t2r" path="res://Art/Font/untitled-pixel-font.ttf" id="2_y364g"]
+[ext_resource type="Theme" uid="uid://c47fn752pnkn2" path="res://Styles/ThemeSettings.tres" id="3_bm6rd"]
+[ext_resource type="PackedScene" uid="uid://dn74o23cg1e4k" path="res://Scene/UI/achievement_row.tscn" id="4_row"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kghlf"]
+font = ExtResource("2_y364g")
+font_size = 75
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 15
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="AchievementsUI" type="Control" unique_id=1274692790]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=928735527]
+visible = false
+z_index = -4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.45882353, 0.7254902, 0.9490196, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1250375530]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "Achievements"
+label_settings = SubResource("LabelSettings_kghlf")
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="." unique_id=538919703]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.14
+anchor_right = 0.9
+anchor_bottom = 0.88
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=1074883842]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="List" type="VBoxContainer" parent="Panel/ScrollContainer" unique_id=853528294]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="identity" parent="Panel/ScrollContainer/List" unique_id=637821037 instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="first_win" parent="Panel/ScrollContainer/List" unique_id=370294577 instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="veteran_racer" parent="Panel/ScrollContainer/List" unique_id=1182853267 instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="five_wins" parent="Panel/ScrollContainer/List" unique_id=1362971876 instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="seasoned_racer" parent="Panel/ScrollContainer/List" unique_id=496851561 instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="speed_demon" parent="Panel/ScrollContainer/List" unique_id=329543635 instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="big_spender" parent="Panel/ScrollContainer/List" unique_id=650068453 instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="tuner" parent="Panel/ScrollContainer/List" unique_id=1500020209 instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="ten_wins" parent="Panel/ScrollContainer/List" unique_id=943271994 instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="maxed_out" parent="Panel/ScrollContainer/List" unique_id=1080116955 instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="marathoner" parent="Panel/ScrollContainer/List" unique_id=1301395457 instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="fully_loaded" parent="Panel/ScrollContainer/List" unique_id=688579246 instance=ExtResource("4_row")]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="." unique_id=406297765]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -80.0
+offset_right = 150.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("3_bm6rd")
+text = "Back"
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1781265908]
+z_index = -4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.45882353, 0.7254902, 0.9490196, 1)

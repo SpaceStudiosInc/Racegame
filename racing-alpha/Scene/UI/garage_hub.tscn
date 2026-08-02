@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dgar4geh0b001"]
+
+[ext_resource type="Script" uid="uid://3yxh65odagyn" path="res://script/garage_hub.gd" id="1_seovq"]
+[ext_resource type="Theme" uid="uid://c47fn752pnkn2" path="res://Styles/ThemeSettings.tres" id="2_5dxe2"]
+
+[node name="GarageHub" type="Control" unique_id=774100001]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_seovq")
+
+[node name="Background" type="ColorRect" parent="." unique_id=774100002]
+z_index = -10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.45882353, 0.7254902, 0.9490196, 1)
+
+[node name="Pager" type="Control" parent="." unique_id=774100003]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Track" type="Control" parent="Pager" unique_id=774100004]
+layout_mode = 1
+anchors_preset = 0
+
+[node name="Overlay" type="Control" parent="." unique_id=774100005]
+z_index = 200
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackButton" type="Button" parent="Overlay" unique_id=774100006]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.906
+anchor_right = 0.14
+anchor_bottom = 0.9760001
+offset_left = -0.3999977
+offset_top = -0.4800415
+offset_right = -0.3999939
+offset_bottom = -0.48010254
+theme = ExtResource("2_5dxe2")
+theme_override_font_sizes/font_size = 28
+text = "Back"
+
+[node name="PageLabel" type="Label" parent="Overlay" unique_id=774100007]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Customization"
+horizontal_alignment = 1
+
+[node name="PrevButton" type="Button" parent="Overlay" unique_id=774100008]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 12.0
+offset_top = -40.0
+offset_right = 82.0
+offset_bottom = 40.0
+grow_vertical = 2
+theme = ExtResource("2_5dxe2")
+theme_override_font_sizes/font_size = 36
+text = "<"
+
+[node name="NextButton" type="Button" parent="Overlay" unique_id=774100009]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -82.0
+offset_top = -40.0
+offset_right = -12.0
+offset_bottom = 40.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("2_5dxe2")
+theme_override_font_sizes/font_size = 36
+text = ">"

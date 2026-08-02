@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://cyxojg8du20ty"]
+
+[ext_resource type="Script" uid="uid://cslipgtsrvm4d" path="res://script/car.gd" id="1_1ouxx"]
+[ext_resource type="Shader" uid="uid://o7hohtnxu3ru" path="res://script/recolor.gdshader" id="2_hp1hr"]
+[ext_resource type="Texture2D" uid="uid://d15idtvpkfeni" path="res://Art/Car Turn LEft.png" id="3_7wnj2"]
+[ext_resource type="Texture2D" uid="uid://bbixvw0fsifix" path="res://Art/Car turn right.png" id="4_tykco"]
+[ext_resource type="Texture2D" uid="uid://cybhk5qct5pth" path="res://Art/Car.png" id="5_0hw83"]
+[ext_resource type="Script" uid="uid://c3x3gmgv01rpc" path="res://script/camera_2d.gd" id="6_h85vy"]
+[ext_resource type="AudioStream" uid="uid://cp15no7i6hu5" path="res://Art/sound/ENGINE.mp3" id="7_3eewd"]
+[ext_resource type="Script" uid="uid://5ivw55xnu740" path="res://script/engine.gd" id="8_2ue5t"]
+[ext_resource type="Texture2D" uid="uid://bydbmmr4c8aij" path="res://Art/smok.png" id="9_vs1yl"]
+
+[sub_resource type="ShaderMaterial" id="1"]
+shader = ExtResource("2_hp1hr")
+shader_parameter/hull_color = Color(0.012, 0.663, 0.957, 1)
+shader_parameter/hull_highlight_color = Color(1, 1, 1, 1)
+shader_parameter/stripe_color = Color(1, 0.596, 0, 1)
+shader_parameter/stripe_highlight_color = Color(1, 0.922, 0.231, 1)
+shader_parameter/treads_color = Color(0.475, 0.333, 0.282, 1)
+shader_parameter/accent_color = Color(0.957, 0.263, 0.212, 1)
+shader_parameter/cockpit_color = Color(0.988, 0.733, 0.682, 1)
+shader_parameter/detail_purple_color = Color(0.612, 0.153, 0.69, 1)
+shader_parameter/detail_green_color = Color(0.545, 0.765, 0.29, 1)
+shader_parameter/wheel_color = Color(0.051, 1, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynucw"]
+atlas = ExtResource("3_7wnj2")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlqtu"]
+atlas = ExtResource("4_tykco")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkigb"]
+atlas = ExtResource("5_0hw83")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3qtlc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynucw")
+}],
+"loop": 1,
+"name": &"Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlqtu")
+}],
+"loop": 1,
+"name": &"Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkigb")
+}],
+"loop": 1,
+"name": &"Straight",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s12we"]
+radius = 10.049875
+
+[node name="DEBUG CAR" type="CharacterBody2D" unique_id=796162876 groups=["car"]]
+y_sort_enabled = true
+rotation = 1.5707964
+collision_layer = 2
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_1ouxx")
+off_track_penalty = 1.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=846738553]
+material = SubResource("1")
+position = Vector2(0, -4)
+rotation = -1.5707964
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_3qtlc")
+animation = &"Straight"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=516564461 node_paths=PackedStringArray("target")]
+z_index = 99
+zoom = Vector2(3, 3)
+script = ExtResource("6_h85vy")
+target = NodePath("..")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1436343704]
+shape = SubResource("CircleShape2D_s12we")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1409919388]
+stream = ExtResource("7_3eewd")
+bus = &"SFX"
+parameters/looping = true
+script = ExtResource("8_2ue5t")
+base_max_pitch = 2.5
+
+[node name="TireSmoke" type="CPUParticles2D" parent="." unique_id=285703948]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(10.000001, 18)
+emitting = false
+amount = 40
+texture = ExtResource("9_vs1yl")
+lifetime = 0.5
+explosiveness = 0.15
+randomness = 0.4
+direction = Vector2(0, 1000)
+gravity = Vector2(0, -20)
+initial_velocity_min = 15.0
+initial_velocity_max = 35.0
+scale_amount_min = 0.0
+color = Color(1, 1, 1, 0.40784314)
+
+[node name="TireSmoke2" type="CPUParticles2D" parent="." unique_id=434593316]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(10.000001, -18.18)
+emitting = false
+amount = 40
+texture = ExtResource("9_vs1yl")
+lifetime = 0.5
+explosiveness = 0.15
+randomness = 0.4
+direction = Vector2(0, 1000)
+gravity = Vector2(0, -20)
+initial_velocity_min = 15.0
+initial_velocity_max = 35.0
+scale_amount_min = 0.0
+color = Color(1, 1, 1, 0.40784314)
+
+[node name="TireSmoke3" type="CPUParticles2D" parent="." unique_id=869955078]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(-9, 17)
+emitting = false
+amount = 40
+texture = ExtResource("9_vs1yl")
+lifetime = 0.5
+explosiveness = 0.15
+randomness = 0.4
+direction = Vector2(0, 1000)
+gravity = Vector2(0, -20)
+initial_velocity_min = 15.0
+initial_velocity_max = 35.0
+scale_amount_min = 0.0
+color = Color(1, 1, 1, 0.40784314)
+
+[node name="TireSmoke4" type="CPUParticles2D" parent="." unique_id=1533993714]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(-9, -19.18)
+emitting = false
+amount = 40
+texture = ExtResource("9_vs1yl")
+lifetime = 0.5
+explosiveness = 0.15
+randomness = 0.4
+direction = Vector2(0, 1000)
+gravity = Vector2(0, -20)
+initial_velocity_min = 15.0
+initial_velocity_max = 35.0
+scale_amount_min = 0.0
+color = Color(1, 1, 1, 0.40784314)

@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://cepw0mbo2cw7i"]
+
+[ext_resource type="FontFile" uid="uid://dd4ob3g5hayra" path="res://Art/Font/m23.TTF" id="3_hi2tm"]
+[ext_resource type="Script" uid="uid://c31i0t7e08seb" path="res://script/map_select.gd" id="3_script"]
+[ext_resource type="Theme" uid="uid://c47fn752pnkn2" path="res://Styles/ThemeSettings.tres" id="4_hi2tm"]
+[ext_resource type="Script" uid="uid://bppn1ybw2gro7" path="res://script/map_button.gd" id="5_map_button"]
+[ext_resource type="PackedScene" uid="uid://b4ewf16r23083" path="res://Scene/Tracks/map.tscn" id="6_map_qualifiers"]
+[ext_resource type="Texture2D" uid="uid://bnyjrfleixmad" path="res://Art/Track/Oval.png" id="6_y2ebp"]
+[ext_resource type="PackedScene" uid="uid://dqjupwh21hdt1" path="res://Scene/Tracks/Strip.tscn" id="7_map_strip"]
+[ext_resource type="Texture2D" uid="uid://itidi36by6uy" path="res://Art/Track/Strip.png" id="8_7b3op"]
+[ext_resource type="PackedScene" uid="uid://c733soulu1pjy" path="res://Scene/Tracks/map2.tscn" id="8_map_oval"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0, 0, 0, 0.90588236)
+
+[sub_resource type="Theme" id="Theme_btn"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 35
+Button/fonts/font = null
+Button/styles/normal = SubResource("StyleBoxFlat_btn")
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("3_hi2tm")
+font_size = 90
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_maps"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_preview"]
+bg_color = Color(0, 0, 0, 0.28)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MapSelect" type="Control" unique_id=1519040762]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_btn")
+script = ExtResource("3_script")
+
+[node name="Title" type="Label" parent="." unique_id=1580322802]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.053
+anchor_top = 0.064
+anchor_right = 0.914
+anchor_bottom = 0.249
+text = "Select Track"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=533406395]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.015000001
+anchor_top = 0.163
+anchor_right = 0.37300003
+anchor_bottom = 0.952
+offset_left = -0.80000114
+offset_top = -0.040008545
+offset_right = 0.8399658
+offset_bottom = -0.16003418
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="MapScroll" type="ScrollContainer" parent="VBoxContainer" unique_id=1792689486]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MapList" type="VBoxContainer" parent="VBoxContainer/MapScroll" unique_id=569162021]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Qualifiers" type="Button" parent="VBoxContainer/MapScroll/MapList" unique_id=71146538]
+custom_minimum_size = Vector2(320, 90)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_maps")
+text = "Qualifiers"
+script = ExtResource("5_map_button")
+map_scene = ExtResource("6_map_qualifiers")
+preview = ExtResource("6_y2ebp")
+
+[node name="TheStrip" type="Button" parent="VBoxContainer/MapScroll/MapList" unique_id=169529366]
+custom_minimum_size = Vector2(320, 90)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_maps")
+text = "The Strip"
+script = ExtResource("5_map_button")
+map_scene = ExtResource("7_map_strip")
+preview = ExtResource("8_7b3op")
+
+[node name="Oval" type="Button" parent="VBoxContainer/MapScroll/MapList" unique_id=137295613]
+custom_minimum_size = Vector2(320, 90)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_maps")
+text = "1st Race"
+script = ExtResource("5_map_button")
+map_scene = ExtResource("8_map_oval")
+preview = ExtResource("6_y2ebp")
+
+[node name="Preview" type="Panel" parent="." unique_id=1519040900]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4
+anchor_top = 0.163
+anchor_right = 0.95
+anchor_bottom = 0.82
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_preview")
+
+[node name="Image" type="TextureRect" parent="Preview" unique_id=1519040901]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_y2ebp")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Preview" unique_id=1519040902]
+visible = false
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "WIP — no preview yet"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Play" type="Button" parent="." unique_id=1519040903]
+custom_minimum_size = Vector2(160, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4
+anchor_top = 0.877
+anchor_right = 0.55
+anchor_bottom = 0.969
+theme = ExtResource("4_hi2tm")
+text = "Play"
+
+[node name="Back" type="Button" parent="." unique_id=1256288156]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.81700003
+anchor_top = 0.87900007
+anchor_right = 0.98300004
+anchor_bottom = 0.9620001
+offset_left = -0.64001465
+offset_top = -2.3200684
+offset_right = 0.6398926
+offset_bottom = 8.039917
+theme = ExtResource("4_hi2tm")
+text = "Back"
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1715641273]
+z_index = -4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.45882353, 0.7254902, 0.9490196, 1)

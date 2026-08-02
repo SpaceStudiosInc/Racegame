@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bv4eqgp08pp6h"]
+
+[ext_resource type="Script" uid="uid://cdfj1go3ar2cx" path="res://script/track_generator.gd" id="1_h8eu4"]
+[ext_resource type="PackedScene" uid="uid://dccno6aqhujol" path="res://Scene/DEBUG CAR.tscn" id="3_eyy7u"]
+[ext_resource type="Script" uid="uid://3v0cv66858ye" path="res://script/race_manager.gd" id="4_w4yhw"]
+[ext_resource type="PackedScene" uid="uid://586hvfkvy7kp" path="res://Scene/UI/leaderboard.tscn" id="5_eeqf4"]
+[ext_resource type="PackedScene" uid="uid://kvk3w3fxwnas" path="res://Scene/UI/Hud.tscn" id="6_eeqf4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eeqf4"]
+size = Vector2(60, 300)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6l4i5"]
+radius = 500.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yfm1q"]
+size = Vector2(31.5, 184)
+
+[node name="Map" type="Node2D" unique_id=1390236621 node_paths=PackedStringArray("track_path", "road_layer")]
+script = ExtResource("1_h8eu4")
+track_path = NodePath("")
+road_layer = NodePath("")
+road_width = 8
+border_atlas_coords = Vector2i(0, 0)
+
+[node name="DEBUG CAR" parent="." unique_id=796162876 instance=ExtResource("3_eyy7u")]
+position = Vector2(611, 396)
+
+[node name="RaceManager" type="Node2D" parent="." unique_id=1450747373 node_paths=PackedStringArray("hud", "finish_line", "checkpoint", "pit")]
+position = Vector2(0, -12)
+script = ExtResource("4_w4yhw")
+total_laps = 1
+hud = NodePath("../HudLayer/Hud")
+finish_line = NodePath("../FinishLine")
+checkpoint = NodePath("../Checkpoint")
+pit = NodePath("../Pit")
+pit_wait_time = 3.0
+leaderboard_scene = ExtResource("5_eeqf4")
+
+[node name="HudLayer" type="CanvasLayer" parent="." unique_id=232671232]
+
+[node name="Hud" parent="HudLayer" unique_id=1646012597 instance=ExtResource("6_eeqf4")]
+
+[node name="FinishLine" type="Area2D" parent="." unique_id=1855564760]
+position = Vector2(690, 355)
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinishLine" unique_id=240088585]
+shape = SubResource("RectangleShape2D_eeqf4")
+
+[node name="Checkpoint" type="Area2D" parent="." unique_id=1992451799]
+position = Vector2(191, -1408)
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint" unique_id=1199800729]
+shape = SubResource("CircleShape2D_6l4i5")
+
+[node name="Pit" type="Area2D" parent="." unique_id=608252675]
+position = Vector2(-781, -833)
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pit" unique_id=426740261]
+position = Vector2(-460, 59)
+shape = SubResource("RectangleShape2D_yfm1q")
+
+[node name="PitPoint" type="Marker2D" parent="Pit" unique_id=610311649]
+position = Vector2(-304, 24)
+
+[node name="TrackPiece" type="Node2D" parent="." unique_id=1610529996]
+position = Vector2(-685, 2427)

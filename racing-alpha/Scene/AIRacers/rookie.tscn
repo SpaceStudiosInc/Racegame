@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dihcjikbpjql7"]
+
+[ext_resource type="Script" uid="uid://cic3cqrdqytpp" path="res://script/NPCRacer.gd" id="1_furtc"]
+[ext_resource type="Shader" uid="uid://o7hohtnxu3ru" path="res://script/recolor.gdshader" id="2_kgcu7"]
+[ext_resource type="Texture2D" uid="uid://d15idtvpkfeni" path="res://Art/Car Turn LEft.png" id="3_jjoqr"]
+[ext_resource type="Texture2D" uid="uid://bbixvw0fsifix" path="res://Art/Car turn right.png" id="4_3undh"]
+[ext_resource type="Texture2D" uid="uid://cybhk5qct5pth" path="res://Art/Car.png" id="5_18q2b"]
+[ext_resource type="AudioStream" uid="uid://cp15no7i6hu5" path="res://Art/sound/ENGINE.mp3" id="6_d2rj6"]
+[ext_resource type="Script" uid="uid://b4yrs813bq0m3" path="res://script/BOTEngine.gd" id="7_8sxs7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h6lly"]
+shader = ExtResource("2_kgcu7")
+shader_parameter/hull_color = Color(0.012, 0.663, 0.957, 1)
+shader_parameter/hull_highlight_color = Color(1, 1, 1, 1)
+shader_parameter/stripe_color = Color(1, 0.596, 0, 1)
+shader_parameter/stripe_highlight_color = Color(1, 0.922, 0.231, 1)
+shader_parameter/treads_color = Color(0.475, 0.333, 0.282, 1)
+shader_parameter/accent_color = Color(0.957, 0.263, 0.212, 1)
+shader_parameter/cockpit_color = Color(0.988, 0.733, 0.682, 1)
+shader_parameter/detail_purple_color = Color(0.612, 0.153, 0.69, 1)
+shader_parameter/detail_green_color = Color(0.545, 0.765, 0.29, 1)
+shader_parameter/wheel_color = Color(0.051, 1, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynucw"]
+atlas = ExtResource("3_jjoqr")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlqtu"]
+atlas = ExtResource("4_3undh")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkigb"]
+atlas = ExtResource("5_18q2b")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_677jo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynucw")
+}],
+"loop": 1,
+"name": &"Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlqtu")
+}],
+"loop": 1,
+"name": &"Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkigb")
+}],
+"loop": 1,
+"name": &"Straight",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ysgi6"]
+size = Vector2(25, 48)
+
+[node name="Bot" type="CharacterBody2D" unique_id=1644673524 groups=["npc_car"]]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_furtc")
+randomize_preset = true
+max_speed = 350.0
+debug_show_target = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=240019485]
+material = SubResource("ShaderMaterial_h6lly")
+position = Vector2(0, -4)
+rotation = -1.5707964
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_677jo")
+animation = &"Straight"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1119697558]
+position = Vector2(0.5, -3)
+shape = SubResource("RectangleShape2D_ysgi6")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1391294977]
+stream = ExtResource("6_d2rj6")
+volume_db = -10.0
+bus = &"SFX"
+parameters/looping = true
+script = ExtResource("7_8sxs7")

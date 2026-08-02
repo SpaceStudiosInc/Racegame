@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://c4lvwh1uo18qq"]
+
+[ext_resource type="Script" uid="uid://d2jhdpyina0h2" path="res://script/options_menu.gd" id="1"]
+[ext_resource type="LabelSettings" uid="uid://rknp52byab1f" path="res://Styles/Labels.tres" id="2_m2ri5"]
+[ext_resource type="LabelSettings" uid="uid://cf02ri7jw3to0" path="res://Styles/LabelSettings 2.tres" id="2_saexc"]
+[ext_resource type="Theme" uid="uid://c47fn752pnkn2" path="res://Styles/ThemeSettings.tres" id="3_ou42m"]
+
+[node name="OptionsMenu" type="Control" unique_id=223789216]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Title" type="Label" parent="." unique_id=169325254]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "Options"
+label_settings = ExtResource("2_saexc")
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="." unique_id=1775818148]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22
+anchor_top = 0.16
+anchor_right = 0.78
+anchor_bottom = 0.86
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=417487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="AudioLabel" type="Label" parent="Panel/VBoxContainer" unique_id=591942143]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Audio"
+label_settings = ExtResource("2_m2ri5")
+
+[node name="MasterRow" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=845815168]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/MasterRow" unique_id=907146472]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Master"
+label_settings = ExtResource("2_m2ri5")
+
+[node name="MasterSlider" type="HSlider" parent="Panel/VBoxContainer/MasterRow" unique_id=1740866369]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicRow" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1803609380]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/MusicRow" unique_id=669873798]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Music"
+label_settings = ExtResource("2_m2ri5")
+
+[node name="MusicSlider" type="HSlider" parent="Panel/VBoxContainer/MusicRow" unique_id=256560750]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SFXRow" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1920967916]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/SFXRow" unique_id=1558331954]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "SFX"
+label_settings = ExtResource("2_m2ri5")
+
+[node name="SFXSlider" type="HSlider" parent="Panel/VBoxContainer/SFXRow" unique_id=1252036319]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="HSeparator" type="HSeparator" parent="Panel/VBoxContainer" unique_id=1625170175]
+layout_mode = 2
+
+[node name="DataLabel" type="Label" parent="Panel/VBoxContainer" unique_id=742013497]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Data"
+label_settings = ExtResource("2_m2ri5")
+
+[node name="AchievementsButton" type="Button" parent="Panel/VBoxContainer" unique_id=742013498]
+layout_mode = 2
+theme = ExtResource("3_ou42m")
+text = "Achievements"
+
+[node name="ResetsButton" type="Button" parent="Panel/VBoxContainer" unique_id=742013499]
+layout_mode = 2
+theme = ExtResource("3_ou42m")
+text = "Resets"
+
+[node name="BackButton" type="Button" parent="." unique_id=480097583]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -80.0
+offset_right = 150.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("3_ou42m")
+text = "Back"
+
+[node name="ResetsPopup" type="PopupPanel" parent="." unique_id=742013500]
+oversampling_override = 1.0
+size = Vector2i(524, 220)
+theme = ExtResource("3_ou42m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ResetsPopup" unique_id=742013501]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 521.0
+offset_bottom = 216.0
+theme_override_constants/separation = 16
+
+[node name="ResetProfileButton" type="Button" parent="ResetsPopup/VBoxContainer" unique_id=742013502]
+layout_mode = 2
+theme = ExtResource("3_ou42m")
+text = "Reset Profile"
+
+[node name="ResetDataButton" type="Button" parent="ResetsPopup/VBoxContainer" unique_id=742013503]
+layout_mode = 2
+theme = ExtResource("3_ou42m")
+text = "Reset Game Data"
+
+[node name="ResetProfileDialog" type="ConfirmationDialog" parent="." unique_id=1758583746]
+oversampling_override = 1.0
+title = "Reset Profile"
+initial_position = 2
+size = Vector2i(445, 293)
+theme = ExtResource("3_ou42m")
+ok_button_text = "Reset"
+dialog_text = "Reset your racer's name back to default? Money, wins, upgrades, and achievements are not affected."
+dialog_autowrap = true
+
+[node name="ResetDataDialog" type="ConfirmationDialog" parent="." unique_id=868708986]
+oversampling_override = 1.0
+title = "Reset Game Data"
+initial_position = 2
+size = Vector2i(807, 261)
+theme = ExtResource("3_ou42m")
+ok_button_text = "Reset Everything"
+dialog_text = "This will erase your name, money, race stats, upgrades, achievements, and paint job — back to a brand new save. This cannot be undone."
+dialog_autowrap = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1282328493]
+z_index = -4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.45882353, 0.7254902, 0.9490196, 1)

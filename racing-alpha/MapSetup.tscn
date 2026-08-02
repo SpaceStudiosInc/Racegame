@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://d0d7i1dk1blsa"]
+
+[ext_resource type="Texture2D" uid="uid://bvuj05y0ropja" path="res://Art/pixil-frame-0-9.png" id="1_4m0h4"]
+[ext_resource type="TileSet" uid="uid://2pgrsjc7ulpo" path="res://Styles/NEWTILESET.tres" id="1_v2ibt"]
+[ext_resource type="PackedScene" uid="uid://kvk3w3fxwnas" path="res://Scene/UI/Hud.tscn" id="4_4m0h4"]
+[ext_resource type="PackedScene" uid="uid://cyxojg8du20ty" path="res://Scene/DEBUG_CAR.tscn" id="5_lxb16"]
+
+[node name="MapSetup" type="Node2D" unique_id=1243230291]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=864276780]
+offset_left = -3916.0
+offset_top = -5811.0
+offset_right = 2281.0
+offset_bottom = -2422.0
+texture = ExtResource("1_4m0h4")
+stretch_mode = 1
+
+[node name="DEBUG CAR" parent="." unique_id=310277707 instance=ExtResource("5_lxb16")]
+z_index = 1
+position = Vector2(-467, -3076)
+scale = Vector2(0.5, 0.5)
+max_speed = 500.0
+controls_locked = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="DEBUG CAR" unique_id=1325718904]
+
+[node name="HUd" parent="DEBUG CAR/CanvasLayer" unique_id=1646012597 instance=ExtResource("4_4m0h4")]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=45981992]
+tile_set = ExtResource("1_v2ibt")

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://script/dialogue_line.gd" id="1_dlscr"]
+
+[resource]
+script = ExtResource("1_dlscr")
+speaker = "Team Leader"
+text = "Alright, rookie — this is your first real race. Stay on the racing line and don't panic in the turns."
+portrait = null

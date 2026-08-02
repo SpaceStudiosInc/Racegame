@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bq2dcx7q86rhw"]
+
+[ext_resource type="FontFile" uid="uid://ubbnfvxe4t2r" path="res://Art/Font/untitled-pixel-font.ttf" id="1_bslsf"]
+[ext_resource type="Texture2D" uid="uid://c3d3ij4we081" path="res://icon.svg" id="2_dsivw"]
+[ext_resource type="Script" uid="uid://bx28wyjqhoe7y" path="res://script/dialogue_box.gd" id="3_dbscr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gcj6y"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dsivw"]
+font = ExtResource("1_bslsf")
+font_size = 35
+
+[node name="Dialogue Box" type="Control" unique_id=1436203409]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_dbscr")
+
+[node name="Panel" type="Panel" parent="." unique_id=870231771]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.17500001
+anchor_top = 0.804
+anchor_right = 0.98600006
+anchor_bottom = 0.95900005
+offset_left = -3.0517578e-05
+offset_top = -0.32000732
+offset_right = 0.8798828
+offset_bottom = 0.27990723
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gcj6y")
+
+[node name="Dialogue" type="Label" parent="Panel" unique_id=435901445]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.009000001
+anchor_top = 0.036000002
+anchor_right = 0.994
+anchor_bottom = 0.952
+offset_left = -0.022001266
+offset_top = -0.048000336
+offset_right = 0.34802246
+offset_bottom = 0.06399536
+grow_horizontal = 2
+grow_vertical = 2
+text = "I'm currently speaking, I crapped my pants and line wrapp needs to be turned o"
+label_settings = SubResource("LabelSettings_dsivw")
+autowrap_mode = 3
+
+[node name="TextEdit" type="TextureRect" parent="." unique_id=454346424]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.017
+anchor_top = 0.721
+anchor_right = 0.17300001
+anchor_bottom = 0.9990001
+offset_left = 5.359997
+offset_top = 0.32000732
+offset_right = 5.8399963
+offset_bottom = 0.079956055
+texture = ExtResource("2_dsivw")

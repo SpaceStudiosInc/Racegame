@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://cf02ri7jw3to0"]
+
+[ext_resource type="FontFile" uid="uid://ubbnfvxe4t2r" path="res://Art/Font/untitled-pixel-font.ttf" id="1_a0bmw"]
+
+[resource]
+font = ExtResource("1_a0bmw")
+font_size = 75

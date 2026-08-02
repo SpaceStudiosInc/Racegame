@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dn74o23cg1e4k"]
+
+[ext_resource type="Script" uid="uid://bl6oqml1r3pfk" path="res://script/achievement_row.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ci6atmexepu8m" path="res://Art/lock.png" id="2_02e5u"]
+[ext_resource type="LabelSettings" uid="uid://di2mq8tdwv4js" path="res://Styles/Small label.tres" id="3_6sgk8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_locked"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.05, 0.05, 0.05, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unlocked"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.45882353, 0.7254902, 0.9490196, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="AchievementRow" type="PanelContainer" unique_id=309666944]
+z_index = 100
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_locked")
+script = ExtResource("1")
+locked_style = SubResource("StyleBoxFlat_locked")
+unlocked_style = SubResource("StyleBoxFlat_unlocked")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=168640142]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="StatusLabel" type="TextureRect" parent="HBoxContainer" unique_id=1859372750]
+z_index = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_02e5u")
+expand_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/StatusLabel" unique_id=284410393]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.45882353, 0.7254902, 0.9490196, 1)
+
+[node name="TextBox" type="VBoxContainer" parent="HBoxContainer" unique_id=1822944241]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="HBoxContainer/TextBox" unique_id=2035264130]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 18
+text = "Achievement Name"
+label_settings = ExtResource("3_6sgk8")
+
+[node name="DescriptionLabel" type="Label" parent="HBoxContainer/TextBox" unique_id=1948895243]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.55, 0.55, 1)
+text = "Achievement description."
+label_settings = ExtResource("3_6sgk8")
+autowrap_mode = 2
+
+[node name="RewardLabel" type="Label" parent="HBoxContainer/TextBox" unique_id=509572578]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.45, 0.3, 1)
+text = "Reward — "
+label_settings = ExtResource("3_6sgk8")

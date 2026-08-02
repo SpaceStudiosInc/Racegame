@@ -1,0 +1,34 @@
+[gd_resource type="TileSet" format=3 uid="uid://2pgrsjc7ulpo"]
+
+[ext_resource type="Texture2D" uid="uid://d3h4dudtr3eo1" path="res://Art/Tileset/NEWTILE.png" id="1_6a200"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h8nyq"]
+texture = ExtResource("1_6a200")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[resource]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 2
+custom_data_layer_0/name = "is_track"
+custom_data_layer_0/type = 1
+sources/1 = SubResource("TileSetAtlasSource_h8nyq")

@@ -1,0 +1,451 @@
+[gd_scene format=3 uid="uid://dq7r4c3rpf1le"]
+
+[ext_resource type="Script" uid="uid://da5lcppj53pui" path="res://script/racer_profile.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bcvp44p6gv6rr" path="res://Art/LOOP/pixil-layer-1.png" id="2_0vcdv"]
+[ext_resource type="Texture2D" uid="uid://ck8yki8osprgp" path="res://Art/LOOP/pixil-layer-2.png" id="3_3brqp"]
+[ext_resource type="FontFile" uid="uid://b6bqn4f2xmqqh" path="res://Art/Font/Alien AI.otf" id="3_k3vyb"]
+[ext_resource type="Theme" uid="uid://c47fn752pnkn2" path="res://Styles/ThemeSettings.tres" id="3_theme"]
+[ext_resource type="FontFile" uid="uid://ubbnfvxe4t2r" path="res://Art/Font/untitled-pixel-font.ttf" id="4_aj4sg"]
+[ext_resource type="Texture2D" uid="uid://bqit0bges5jvv" path="res://Art/LOOP/pixil-layer-4 copy.png" id="4_c10qk"]
+[ext_resource type="LabelSettings" uid="uid://cf02ri7jw3to0" path="res://Styles/LabelSettings 2.tres" id="4_k3vyb"]
+[ext_resource type="Texture2D" uid="uid://dbjr64ump0kvx" path="res://Art/LOOP/pixil-layer-5 copy.png" id="5_d8dix"]
+[ext_resource type="Shader" uid="uid://o7hohtnxu3ru" path="res://script/recolor.gdshader" id="5_dcvg8"]
+[ext_resource type="Texture2D" uid="uid://cxnajafi3par8" path="res://Art/LOOP/pixil-layer-6.png" id="6_7guj0"]
+[ext_resource type="Texture2D" uid="uid://d15idtvpkfeni" path="res://Art/Car Turn LEft.png" id="6_c77fo"]
+[ext_resource type="Texture2D" uid="uid://ds78wm18o8sdi" path="res://Art/LOOP/pixil-layer-5.png" id="7_gsqp0"]
+[ext_resource type="Texture2D" uid="uid://bbixvw0fsifix" path="res://Art/Car turn right.png" id="7_k3vyb"]
+[ext_resource type="Texture2D" uid="uid://cqalb5asovgw5" path="res://Art/LOOP/pixil-layer-4.png" id="8_37wal"]
+[ext_resource type="Texture2D" uid="uid://cybhk5qct5pth" path="res://Art/Car.png" id="8_aj4sg"]
+[ext_resource type="Script" uid="uid://h1gh0r2naugv" path="res://script/showcase.gd" id="9_c77fo"]
+[ext_resource type="Texture2D" uid="uid://c2m4at14lo55t" path="res://Art/LOOP/pixil-layer-3.png" id="9_nw7qv"]
+[ext_resource type="AudioStream" uid="uid://qh4mn4ufemyd" path="res://Art/sound/Menu.mp3" id="11_aj4sg"]
+[ext_resource type="AudioStream" uid="uid://cp15no7i6hu5" path="res://Art/sound/ENGINE.mp3" id="20_3brqp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbfyv"]
+atlas = ExtResource("3_3brqp")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpu4a"]
+atlas = ExtResource("2_0vcdv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qc2u"]
+atlas = ExtResource("4_c10qk")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wl8c2"]
+atlas = ExtResource("9_nw7qv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1ll3"]
+atlas = ExtResource("5_d8dix")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bj642"]
+atlas = ExtResource("6_7guj0")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppgie"]
+atlas = ExtResource("7_gsqp0")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oewg5"]
+atlas = ExtResource("8_37wal")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3qtlc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpu4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qc2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wl8c2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1ll3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bj642")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppgie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oewg5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpu4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpu4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpu4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpu4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpu4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpu4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpu4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpu4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}],
+"loop": 1,
+"name": &"ROAD",
+"speed": 20.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("3_k3vyb")
+font_size = 90
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3vyb"]
+bg_color = Color(0, 0, 0, 1)
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aj4sg"]
+bg_color = Color(0, 0, 0, 1)
+border_width_right = 5
+border_width_bottom = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_d4dnf"]
+font = ExtResource("4_aj4sg")
+font_size = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d4dnf"]
+bg_color = Color(0, 0, 0, 1)
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d4dnf"]
+shader = ExtResource("5_dcvg8")
+shader_parameter/hull_color = Color(0.012, 0.663, 0.957, 1)
+shader_parameter/hull_highlight_color = Color(1, 1, 1, 1)
+shader_parameter/stripe_color = Color(1, 0.596, 0, 1)
+shader_parameter/stripe_highlight_color = Color(1, 0.922, 0.231, 1)
+shader_parameter/treads_color = Color(0.475, 0.333, 0.282, 1)
+shader_parameter/accent_color = Color(0.957, 0.263, 0.212, 1)
+shader_parameter/cockpit_color = Color(0.988, 0.733, 0.682, 1)
+shader_parameter/detail_purple_color = Color(0.612, 0.153, 0.69, 1)
+shader_parameter/detail_green_color = Color(0.545, 0.765, 0.29, 1)
+shader_parameter/wheel_color = Color(0.051, 1, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynucw"]
+atlas = ExtResource("6_c77fo")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlqtu"]
+atlas = ExtResource("7_k3vyb")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkigb"]
+atlas = ExtResource("8_aj4sg")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v7ccf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynucw")
+}],
+"loop": 1,
+"name": &"Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlqtu")
+}],
+"loop": 1,
+"name": &"Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkigb")
+}],
+"loop": 1,
+"name": &"Straight",
+"speed": 5.0
+}]
+
+[node name="RacerProfile" type="Control" unique_id=1485437395]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+metadata/_edit_vertical_guides_ = [86.0, 1264.0]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1129780311]
+z_index = -4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.45882353, 0.7254902, 0.9490196, 1)
+
+[node name="Panel2" type="AnimatedSprite2D" parent="ColorRect" unique_id=1238451154]
+position = Vector2(1593, 537)
+rotation = 1.5707964
+scale = Vector2(17.280602, 17.280602)
+sprite_frames = SubResource("SpriteFrames_3qtlc")
+animation = &"ROAD"
+autoplay = "ROAD"
+frame_progress = 0.9117544
+
+[node name="Title" type="Label" parent="." unique_id=27835859]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.053
+anchor_top = 0.064
+anchor_right = 0.914
+anchor_bottom = 0.249
+offset_bottom = -82.91998
+text = "012345678912345678901"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="TitlePanel" type="Panel" parent="Title" unique_id=1229525966]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.70400006
+anchor_bottom = 1.0
+offset_right = -0.55651855
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k3vyb")
+
+[node name="MoneyLabel" type="Label" parent="." unique_id=1615682774]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.54800004
+anchor_top = 0.020000001
+anchor_right = 0.98300004
+anchor_bottom = 0.164
+offset_left = 0.8399658
+offset_top = 0.3999977
+offset_right = 0.6398926
+offset_bottom = -0.120010376
+text = "$0"
+label_settings = ExtResource("4_k3vyb")
+horizontal_alignment = 2
+
+[node name="MoneyLabel" type="Panel" parent="MoneyLabel" unique_id=771531102]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.46
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.1000061
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aj4sg")
+
+[node name="VBoxContainer" type="Control" parent="." unique_id=1963128153]
+layout_mode = 1
+anchor_left = 0.051000003
+anchor_top = 0.24300002
+anchor_right = 0.57000005
+anchor_bottom = 0.64500004
+offset_left = 0.0799942
+offset_top = -0.44000244
+offset_right = -0.40014648
+offset_bottom = 0.39996338
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StatsBox" type="VBoxContainer" parent="VBoxContainer" unique_id=701580928]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.028
+anchor_right = 1.1700001
+anchor_bottom = 1.0
+offset_left = -14.8880005
+offset_right = -0.32006836
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="RacesLabel" type="Label" parent="VBoxContainer/StatsBox" unique_id=967147528]
+layout_mode = 2
+text = "Races: 0"
+label_settings = SubResource("LabelSettings_d4dnf")
+
+[node name="WinsLabel" type="Label" parent="VBoxContainer/StatsBox" unique_id=358233419]
+layout_mode = 2
+text = "Wins: 0"
+label_settings = SubResource("LabelSettings_d4dnf")
+
+[node name="BestTimeLabel" type="Label" parent="VBoxContainer/StatsBox" unique_id=1701225616]
+layout_mode = 2
+text = "Best Time: --:--"
+label_settings = SubResource("LabelSettings_d4dnf")
+
+[node name="TitlePanel" type="Panel" parent="VBoxContainer" unique_id=1682426242]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.177
+anchor_bottom = 1.0
+offset_right = -0.2919922
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d4dnf")
+
+[node name="ButtonsRow" type="HBoxContainer" parent="." unique_id=376647211]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.053000003
+anchor_top = 0.65400004
+anchor_right = 0.572
+anchor_bottom = 0.9850001
+offset_left = 0.23999023
+offset_top = -22.320068
+offset_right = 161.76001
+offset_bottom = 0.19995117
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ButtonsRow" unique_id=10242156]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="CustomizeButton" type="Button" parent="ButtonsRow/VBoxContainer2" unique_id=973295920]
+custom_minimum_size = Vector2(350, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_theme")
+text = "Save"
+
+[node name="BackButton" type="Button" parent="ButtonsRow/VBoxContainer2" unique_id=1946986608]
+custom_minimum_size = Vector2(350, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_theme")
+text = "Back"
+
+[node name="HubButtons" type="VBoxContainer" parent="ButtonsRow" unique_id=1963128200]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="GarageButton" type="Button" parent="ButtonsRow/HubButtons" unique_id=1963128201]
+custom_minimum_size = Vector2(350, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_theme")
+text = "Garage"
+
+[node name="MapSelectButton" type="Button" parent="ButtonsRow/HubButtons" unique_id=1963128202]
+custom_minimum_size = Vector2(350, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_theme")
+text = "Map Select"
+
+[node name="OptionsButton" type="Button" parent="ButtonsRow/HubButtons" unique_id=1963128203]
+custom_minimum_size = Vector2(350, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_theme")
+text = "Options"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=385317165]
+material = SubResource("ShaderMaterial_d4dnf")
+position = Vector2(1579.0001, 623.00006)
+rotation = 1.5707964
+scale = Vector2(13.230192, 13.230192)
+sprite_frames = SubResource("SpriteFrames_v7ccf")
+animation = &"Right"
+script = ExtResource("9_c77fo")
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=16897510]
+stream = ExtResource("11_aj4sg")
+pitch_scale = 1.5
+autoplay = true
+bus = &"MUSIC"
+parameters/looping = true
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1919810545]
+stream = ExtResource("20_3brqp")
+volume_db = -10.0
+pitch_scale = 1.5
+autoplay = true
+bus = &"MUSIC"
+parameters/looping = true

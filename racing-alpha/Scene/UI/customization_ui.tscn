@@ -1,0 +1,298 @@
+[gd_scene format=3 uid="uid://d23hrg0tfkh5m"]
+
+[ext_resource type="Script" uid="uid://dpx1xio0bfy57" path="res://script/customization_ui.gd" id="1"]
+[ext_resource type="Shader" uid="uid://o7hohtnxu3ru" path="res://script/recolor.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://cybhk5qct5pth" path="res://Art/Car.png" id="3_w6rjy"]
+[ext_resource type="LabelSettings" uid="uid://rknp52byab1f" path="res://Styles/Labels.tres" id="4_40lml"]
+[ext_resource type="Theme" uid="uid://c47fn752pnkn2" path="res://Styles/ThemeSettings.tres" id="5_w6rjy"]
+[ext_resource type="FontFile" uid="uid://ubbnfvxe4t2r" path="res://Art/Font/untitled-pixel-font.ttf" id="5_whsfl"]
+[ext_resource type="Texture2D" uid="uid://ck8yki8osprgp" path="res://Art/LOOP/pixil-layer-2.png" id="7_bw0of"]
+[ext_resource type="Texture2D" uid="uid://c2m4at14lo55t" path="res://Art/LOOP/pixil-layer-3.png" id="8_ew8vc"]
+[ext_resource type="Texture2D" uid="uid://bcvp44p6gv6rr" path="res://Art/LOOP/pixil-layer-1.png" id="9_5tl7t"]
+
+[sub_resource type="ShaderMaterial" id="1"]
+shader = ExtResource("2")
+shader_parameter/hull_color = Color(0.012, 0.663, 0.957, 1)
+shader_parameter/hull_highlight_color = Color(1, 1, 1, 1)
+shader_parameter/stripe_color = Color(1, 0.596, 0, 1)
+shader_parameter/stripe_highlight_color = Color(1, 0.922, 0.231, 1)
+shader_parameter/treads_color = Color(0.475, 0.333, 0.282, 1)
+shader_parameter/accent_color = Color(0.957, 0.263, 0.212, 1)
+shader_parameter/cockpit_color = Color(0.988, 0.733, 0.682, 1)
+shader_parameter/detail_purple_color = Color(0.612, 0.153, 0.69, 1)
+shader_parameter/detail_green_color = Color(0.545, 0.765, 0.29, 1)
+shader_parameter/wheel_color = Color(0.051, 1, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5tl7t"]
+bg_color = Color(0.14767182, 0.14767179, 0.14767179, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bw0of"]
+font = ExtResource("5_whsfl")
+font_size = 50
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 15
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ew8vc"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_whsfl"]
+font = ExtResource("5_whsfl")
+font_size = 50
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 15
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_whsfl"]
+bg_color = Color(0, 0, 0, 1)
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbfyv"]
+atlas = ExtResource("7_bw0of")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpu4a"]
+atlas = ExtResource("9_5tl7t")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oawkk"]
+atlas = ExtResource("9_5tl7t")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5tl7t"]
+atlas = ExtResource("8_ew8vc")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ew8vc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpu4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oawkk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5tl7t")
+}],
+"loop": 1,
+"name": &"ROAD",
+"speed": 20.0
+}]
+
+[node name="CustomizationUI" type="Control" unique_id=994155216]
+z_index = 99
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2137467115]
+visible = false
+z_index = -4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.45882353, 0.7254902, 0.9490196, 1)
+
+[node name="CarPreview" type="Sprite2D" parent="." unique_id=1919110260]
+material = SubResource("1")
+position = Vector2(1599.0776, 535)
+rotation = 1.5707964
+scale = Vector2(15.971175, 15.971175)
+texture = ExtResource("3_w6rjy")
+
+[node name="VBOX" type="VBoxContainer" parent="." unique_id=780864340]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.011000001
+anchor_top = 0.036000002
+anchor_right = 0.642
+anchor_bottom = 0.767
+offset_left = -0.12000084
+offset_top = 0.11999893
+offset_right = 0.35998535
+offset_bottom = 1.6399536
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorsHeader" type="Label" parent="VBOX" unique_id=999000001]
+layout_mode = 2
+text = "Colors"
+label_settings = ExtResource("4_40lml")
+horizontal_alignment = 1
+
+[node name="PartRow" type="HBoxContainer" parent="VBOX" unique_id=999000010]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PrevPartButton" type="Button" parent="VBOX/PartRow" unique_id=999000011]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_w6rjy")
+text = "< Prev"
+
+[node name="PartNameLabel" type="Label" parent="VBOX/PartRow" unique_id=999000012]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Rear Wing"
+label_settings = ExtResource("4_40lml")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextPartButton" type="Button" parent="VBOX/PartRow" unique_id=999000013]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_w6rjy")
+text = "Next >"
+
+[node name="PartSwatchButton" type="Button" parent="VBOX" unique_id=999000014]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSeparator1" type="HSeparator" parent="VBOX" unique_id=999000003]
+layout_mode = 2
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="VBOX" unique_id=1713222355]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBOX" unique_id=605286730]
+layout_mode = 2
+
+[node name="NameRow" type="HBoxContainer" parent="VBOX/VBoxContainer" unique_id=573910284]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="NameLabel" type="Label" parent="VBOX/VBoxContainer/NameRow" unique_id=573910285]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_5tl7t")
+text = "Racer Name"
+label_settings = SubResource("LabelSettings_bw0of")
+vertical_alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="VBOX/VBoxContainer/NameRow" unique_id=573910286]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("5_whsfl")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ew8vc")
+text = "Name"
+placeholder_text = "Name"
+alignment = 1
+max_length = 20
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="VBOX/VBoxContainer" unique_id=961683000]
+layout_mode = 2
+
+[node name="PresetRow" type="HBoxContainer" parent="VBOX/VBoxContainer" unique_id=405585391]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="PrevPresetButton" type="Button" parent="VBOX/VBoxContainer/PresetRow" unique_id=1557701790]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_w6rjy")
+text = "< Prev"
+
+[node name="PresetLabel" type="Label" parent="VBOX/VBoxContainer/PresetRow" unique_id=1285298727]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "preset_1"
+label_settings = SubResource("LabelSettings_whsfl")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextPresetButton" type="Button" parent="VBOX/VBoxContainer/PresetRow" unique_id=960738649]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_w6rjy")
+text = "Next >"
+
+[node name="PresetLockLabel" type="Label" parent="VBOX/VBoxContainer" unique_id=1285298728]
+layout_mode = 2
+label_settings = ExtResource("4_40lml")
+horizontal_alignment = 1
+
+[node name="AspectRatioContainer3" type="AspectRatioContainer" parent="VBOX" unique_id=824984945]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBOX" unique_id=2060814696]
+layout_mode = 2
+alignment = 1
+
+[node name="ResetButton" type="Button" parent="VBOX/HBoxContainer" unique_id=1539068849]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme = ExtResource("5_w6rjy")
+text = "Reset"
+
+[node name="ShopButton" type="Button" parent="VBOX/HBoxContainer" unique_id=1539068850]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme = ExtResource("5_w6rjy")
+text = "Shop"
+
+[node name="ExitButton" type="Button" parent="VBOX/HBoxContainer" unique_id=924858402]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme = ExtResource("5_w6rjy")
+text = "Exit"
+
+[node name="Panel" type="Panel" parent="." unique_id=680275938]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0050000004
+anchor_top = 0.008
+anchor_right = 0.652
+anchor_bottom = 0.791
+offset_left = -0.6000004
+offset_top = 0.35999966
+offset_right = -0.8399658
+offset_bottom = -0.2800293
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_whsfl")
+
+[node name="Panel3" type="AnimatedSprite2D" parent="." unique_id=496751791]
+z_index = -1
+position = Vector2(1593, 537)
+rotation = 1.5707964
+scale = Vector2(17.280602, 17.280602)
+sprite_frames = SubResource("SpriteFrames_ew8vc")
+animation = &"ROAD"
+autoplay = "ROAD"
+frame_progress = 0.94238126

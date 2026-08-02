@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://c5tqjxsl1jcrp"]
+
+[ext_resource type="Script" uid="uid://ch8idkmeedne8" path="res://script/main_menu.gd" id="1_hptlk"]
+[ext_resource type="Texture2D" uid="uid://bdp1qh61gds11" path="res://Art/3d9ada3a-b195-4b38-864a-95b6f6c15887-2.png" id="2_pvidh"]
+[ext_resource type="Theme" uid="uid://c47fn752pnkn2" path="res://Styles/ThemeSettings.tres" id="3_hii65"]
+[ext_resource type="FontFile" uid="uid://dd4ob3g5hayra" path="res://Art/Font/m23.TTF" id="3_kqsxi"]
+[ext_resource type="StyleBox" uid="uid://bx5d7vb11ed4y" path="res://Styles/normal.tres" id="5_ejkra"]
+[ext_resource type="AudioStream" uid="uid://qh4mn4ufemyd" path="res://Art/sound/Menu.mp3" id="5_pvidh"]
+[ext_resource type="StyleBox" uid="uid://dq060siu47f7r" path="res://Styles/pressed.tres" id="6_yok32"]
+[ext_resource type="StyleBox" uid="uid://d02klpmddwndn" path="res://Styles/hover.tres" id="7_klvvj"]
+[ext_resource type="StyleBox" uid="uid://xsgdqeq88cxv" path="res://Styles/Focis.tres" id="8_47k5r"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3qtlc"]
+font = ExtResource("3_kqsxi")
+font_size = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvidh"]
+bg_color = Color(0, 0, 0, 1)
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+
+[node name="MainMenu" type="Control" unique_id=1360234113]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hptlk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1204790445]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.45882353, 0.7254902, 0.9490196, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1228850125]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.33200002
+anchor_top = 0.135
+anchor_right = 0.9850001
+anchor_bottom = 1.296
+offset_left = -17.440063
+offset_top = 0.19999695
+offset_right = -17.200195
+offset_bottom = 0.3199463
+texture = ExtResource("2_pvidh")
+
+[node name="Label" type="Label" parent="." unique_id=2101694900]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.053000003
+anchor_top = 0.064
+anchor_right = 0.91400003
+anchor_bottom = 0.24900001
+offset_left = -24.76001
+offset_top = -0.12000275
+offset_right = -20.880127
+offset_bottom = 7.0799866
+scale = Vector2(1.1, 1.1)
+text = "Alpha Racers"
+label_settings = SubResource("LabelSettings_3qtlc")
+uppercase = true
+
+[node name="Panel2" type="Panel" parent="Label" unique_id=65098687]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.020000001
+anchor_top = -0.116000004
+anchor_right = 1.0
+anchor_bottom = 1.092
+offset_left = 0.1400032
+offset_top = 0.012018204
+offset_bottom = -0.044006348
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pvidh")
+
+[node name="MenuMargin" type="MarginContainer" parent="." unique_id=1727119060]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.2
+anchor_right = 0.4
+anchor_bottom = 0.97
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuMargin" unique_id=1727119065]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="RaceProfile" type="Button" parent="MenuMargin/VBoxContainer" unique_id=837129702]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_hii65")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = ExtResource("5_ejkra")
+theme_override_styles/pressed = ExtResource("6_yok32")
+theme_override_styles/hover = ExtResource("7_klvvj")
+theme_override_styles/focus = ExtResource("8_47k5r")
+text = "Start"
+
+[node name="Options" type="Button" parent="MenuMargin/VBoxContainer" unique_id=1618341795]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_hii65")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = ExtResource("5_ejkra")
+theme_override_styles/pressed = ExtResource("6_yok32")
+theme_override_styles/hover = ExtResource("7_klvvj")
+theme_override_styles/focus = ExtResource("8_47k5r")
+text = "Options"
+
+[node name="Exit" type="Button" parent="MenuMargin/VBoxContainer" unique_id=1735179658]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_hii65")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = ExtResource("5_ejkra")
+theme_override_styles/pressed = ExtResource("6_yok32")
+theme_override_styles/hover = ExtResource("7_klvvj")
+theme_override_styles/focus = ExtResource("8_47k5r")
+text = "Exit"
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1833227319]
+stream = ExtResource("5_pvidh")
+pitch_scale = 1.5
+autoplay = true
+bus = &"MUSIC"
+parameters/looping = true
+
+[connection signal="pressed" from="MenuMargin/VBoxContainer/RaceProfile" to="." method="_on_race_profile_pressed"]
+[connection signal="pressed" from="MenuMargin/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="MenuMargin/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

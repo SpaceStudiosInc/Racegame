@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://rknp52byab1f"]
+
+[ext_resource type="FontFile" uid="uid://ubbnfvxe4t2r" path="res://Art/Font/untitled-pixel-font.ttf" id="1_nymb6"]
+
+[resource]
+font = ExtResource("1_nymb6")
+font_size = 35
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 15
+shadow_color = Color(0, 0, 0, 1)

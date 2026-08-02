@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://kvk3w3fxwnas"]
+
+[ext_resource type="Script" uid="uid://culj2n2k6nqq5" path="res://script/hud.gd" id="1_6p52h"]
+[ext_resource type="Theme" uid="uid://c47fn752pnkn2" path="res://Styles/ThemeSettings.tres" id="2_6p52h"]
+[ext_resource type="FontFile" uid="uid://ubbnfvxe4t2r" path="res://Art/Font/untitled-pixel-font.ttf" id="3_xly5e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hbetw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pq3q3"]
+font = ExtResource("3_xly5e")
+font_size = 50
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xyli5"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ikptp"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nitro"]
+bg_color = Color(0.25, 0.65, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lowvo"]
+font = ExtResource("3_xly5e")
+font_size = 50
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xyli5"]
+font = ExtResource("3_xly5e")
+font_size = 25
+font_color = Color(1, 1, 1, 0.5529412)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xly5e"]
+font = ExtResource("3_xly5e")
+font_size = 25
+font_color = Color(1, 1, 0, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ikptp"]
+font_size = 100
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="HUd" type="Control" unique_id=1646012597]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6p52h")
+
+[node name="Panel" type="Panel" parent="." unique_id=1391630416]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_hbetw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=933456587]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.010000001
+anchor_top = 0.75200003
+anchor_right = 0.36600003
+anchor_bottom = 1.0
+offset_left = -0.20000076
+offset_top = -0.16003418
+offset_right = 25.279968
+grow_vertical = 0
+
+[node name="Speed" type="Label" parent="Panel/VBoxContainer" unique_id=1726578255]
+layout_mode = 2
+theme = ExtResource("2_6p52h")
+text = "Speed: 0"
+label_settings = SubResource("LabelSettings_pq3q3")
+
+[node name="Gear" type="Label" parent="Panel/VBoxContainer" unique_id=559916232]
+layout_mode = 2
+theme = ExtResource("2_6p52h")
+text = "Gear: n"
+label_settings = SubResource("LabelSettings_pq3q3")
+
+[node name="RPM" type="ProgressBar" parent="Panel/VBoxContainer" unique_id=2050637586]
+custom_minimum_size = Vector2(500, 50)
+layout_mode = 2
+theme = ExtResource("2_6p52h")
+theme_override_styles/background = SubResource("StyleBoxFlat_xyli5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ikptp")
+value = 50.0
+show_percentage = false
+
+[node name="Nitro" type="ProgressBar" parent="Panel/VBoxContainer" unique_id=2050637587]
+custom_minimum_size = Vector2(500, 26)
+layout_mode = 2
+theme = ExtResource("2_6p52h")
+theme_override_styles/background = SubResource("StyleBoxFlat_xyli5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_nitro")
+value = 100.0
+show_percentage = false
+
+[node name="RaceInfo" type="VBoxContainer" parent="Panel" unique_id=1000000001]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.016
+anchor_top = 0.028
+anchor_right = 0.54
+anchor_bottom = 0.37800002
+offset_left = -0.7200012
+offset_top = -0.24000168
+offset_right = 0.19995117
+offset_bottom = -0.24002075
+
+[node name="Lap" type="Label" parent="Panel/RaceInfo" unique_id=1000000002]
+layout_mode = 2
+text = "Lap 1/3"
+label_settings = SubResource("LabelSettings_lowvo")
+
+[node name="Timer" type="Label" parent="Panel/RaceInfo" unique_id=1000000003]
+layout_mode = 2
+text = "00:00.00"
+label_settings = SubResource("LabelSettings_lowvo")
+
+[node name="LastLap" type="Label" parent="Panel/RaceInfo" unique_id=1000000004]
+layout_mode = 2
+text = "Last: --:--.--"
+label_settings = SubResource("LabelSettings_xyli5")
+
+[node name="BestLap" type="Label" parent="Panel/RaceInfo" unique_id=1000000005]
+layout_mode = 2
+text = "Best: --:--.--"
+label_settings = SubResource("LabelSettings_xyli5")
+
+[node name="Tires" type="Label" parent="Panel/RaceInfo" unique_id=1000000008]
+layout_mode = 2
+text = "Tires: 100%"
+label_settings = SubResource("LabelSettings_xly5e")
+
+[node name="Countdown" type="Label" parent="Panel" unique_id=1000000006]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -60.0
+offset_right = 100.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+label_settings = SubResource("LabelSettings_ikptp")
+horizontal_alignment = 1
+vertical_alignment = 1

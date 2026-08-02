@@ -1,0 +1,1702 @@
+[gd_scene format=3 uid="uid://bvagr4d3tr33p"]
+
+[ext_resource type="Script" uid="uid://x1elkq7ux5qr" path="res://script/upgrade_tree.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://dd4ob3g5hayra" path="res://Art/Font/m23.TTF" id="2_font"]
+[ext_resource type="Theme" uid="uid://c47fn752pnkn2" path="res://Styles/ThemeSettings.tres" id="3_theme"]
+[ext_resource type="FontFile" uid="uid://ubbnfvxe4t2r" path="res://Art/Font/untitled-pixel-font.ttf" id="4_7v3c8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("2_font")
+font_size = 100
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_viewport"]
+bg_color = Color(0, 0, 0, 0.35)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 0.6)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header_engine"]
+bg_color = Color(0.396, 0.176, 0.154, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.72, 0.32, 0.28, 1)
+anti_aliasing = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_header_name"]
+font = ExtResource("2_font")
+font_size = 22
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.55)
+
+[sub_resource type="LabelSettings" id="LabelSettings_header_progress"]
+font = ExtResource("2_font")
+font_size = 14
+font_color = Color(1, 1, 1, 0.75)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_engine_0"]
+bg_color = Color(0.72, 0.32, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.36, 0.16, 0.14, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_tier_num"]
+font = ExtResource("2_font")
+font_size = 14
+font_color = Color(1, 1, 1, 0.85)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tier_price"]
+font = ExtResource("2_font")
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_engine_1"]
+bg_color = Color(0.72, 0.32, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.36, 0.16, 0.14, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_engine_2"]
+bg_color = Color(0.72, 0.32, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.36, 0.16, 0.14, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_engine_3"]
+bg_color = Color(0.72, 0.32, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.36, 0.16, 0.14, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_engine_4"]
+bg_color = Color(0.72, 0.32, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.36, 0.16, 0.14, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header_acceleration"]
+bg_color = Color(0.44, 0.319, 0.132, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0.58, 0.24, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_acceleration_0"]
+bg_color = Color(0.8, 0.58, 0.24, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4, 0.29, 0.12, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_acceleration_1"]
+bg_color = Color(0.8, 0.58, 0.24, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4, 0.29, 0.12, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_acceleration_2"]
+bg_color = Color(0.8, 0.58, 0.24, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4, 0.29, 0.12, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_acceleration_3"]
+bg_color = Color(0.8, 0.58, 0.24, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4, 0.29, 0.12, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_acceleration_4"]
+bg_color = Color(0.8, 0.58, 0.24, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4, 0.29, 0.12, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header_handling"]
+bg_color = Color(0.165, 0.303, 0.374, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3, 0.55, 0.68, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_handling_0"]
+bg_color = Color(0.3, 0.55, 0.68, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.15, 0.275, 0.34, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_handling_1"]
+bg_color = Color(0.3, 0.55, 0.68, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.15, 0.275, 0.34, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_handling_2"]
+bg_color = Color(0.3, 0.55, 0.68, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.15, 0.275, 0.34, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_handling_3"]
+bg_color = Color(0.3, 0.55, 0.68, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.15, 0.275, 0.34, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_handling_4"]
+bg_color = Color(0.3, 0.55, 0.68, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.15, 0.275, 0.34, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header_brakes"]
+bg_color = Color(0.341, 0.165, 0.231, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.62, 0.3, 0.42, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brakes_0"]
+bg_color = Color(0.62, 0.3, 0.42, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.31, 0.15, 0.21, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brakes_1"]
+bg_color = Color(0.62, 0.3, 0.42, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.31, 0.15, 0.21, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brakes_2"]
+bg_color = Color(0.62, 0.3, 0.42, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.31, 0.15, 0.21, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header_tires"]
+bg_color = Color(0.198, 0.319, 0.22, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.36, 0.58, 0.4, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tires_0"]
+bg_color = Color(0.36, 0.58, 0.4, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.18, 0.29, 0.2, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tires_1"]
+bg_color = Color(0.36, 0.58, 0.4, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.18, 0.29, 0.2, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tires_2"]
+bg_color = Color(0.36, 0.58, 0.4, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.18, 0.29, 0.2, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header_turbo"]
+bg_color = Color(0.248, 0.22, 0.341, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.4, 0.62, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_turbo_0"]
+bg_color = Color(0.45, 0.4, 0.62, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.225, 0.2, 0.31, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_turbo_1"]
+bg_color = Color(0.45, 0.4, 0.62, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.225, 0.2, 0.31, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_turbo_2"]
+bg_color = Color(0.45, 0.4, 0.62, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.225, 0.2, 0.31, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(3, 3)
+anti_aliasing = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_5cnb2"]
+font = ExtResource("4_7v3c8")
+font_size = 75
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="UpgradeTree" type="Control" unique_id=1925455175]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Title" type="Label" parent="." unique_id=1804220078]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03
+anchor_top = 0.02
+anchor_right = 0.5
+anchor_bottom = 0.14
+text = "Upgrades"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="Viewport" type="Panel" parent="." unique_id=1475213361]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03
+anchor_top = 0.18
+anchor_right = 0.97
+anchor_bottom = 0.88
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_viewport")
+
+[node name="Scroll" type="ScrollContainer" parent="Viewport" unique_id=-2093567295]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 59.4
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 2
+vertical_scroll_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Viewport/Scroll" unique_id=-2093567294]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Row_engine" type="HBoxContainer" parent="Viewport/Scroll/Rows" unique_id=-2093569946]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderChip" type="PanelContainer" parent="Viewport/Scroll/Rows/Row_engine" unique_id=-2093571182]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_header_engine")
+
+[node name="Box" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_engine/HeaderChip" unique_id=-2093574417]
+layout_mode = 2
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_engine/HeaderChip/Box" unique_id=-2093574813]
+custom_minimum_size = Vector2(200, 1)
+layout_mode = 2
+text = "ENGINE"
+label_settings = SubResource("LabelSettings_header_name")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="Viewport/Scroll/Rows/Row_engine/HeaderChip/Box" unique_id=-2093575407]
+layout_mode = 2
+text = "0 / 5"
+label_settings = SubResource("LabelSettings_header_progress")
+horizontal_alignment = 1
+
+[node name="Tier1" type="Button" parent="Viewport/Scroll/Rows/Row_engine" unique_id=-2093579797]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_engine_0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_engine_0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_engine_0")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_engine_0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_engine_0")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_engine/Tier1" unique_id=-2093580569]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_engine/Tier1/Info" unique_id=-2093583565]
+layout_mode = 2
+text = "T1"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_engine/Tier1/Info" unique_id=-2093588340]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_engine/Tier1/Info" unique_id=-2093588816]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector1" type="ColorRect" parent="Viewport/Scroll/Rows/Row_engine" unique_id=-2093592973]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier2" type="Button" parent="Viewport/Scroll/Rows/Row_engine" unique_id=-2093594732]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_engine_1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_engine_1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_engine_1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_engine_1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_engine_1")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_engine/Tier2" unique_id=-2093595040]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_engine/Tier2/Info" unique_id=-2093595745]
+layout_mode = 2
+text = "T2"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_engine/Tier2/Info" unique_id=-2093599298]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_engine/Tier2/Info" unique_id=-2093602724]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector2" type="ColorRect" parent="Viewport/Scroll/Rows/Row_engine" unique_id=-2093603297]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier3" type="Button" parent="Viewport/Scroll/Rows/Row_engine" unique_id=-2093605269]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_engine_2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_engine_2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_engine_2")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_engine_2")
+theme_override_styles/focus = SubResource("StyleBoxFlat_engine_2")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_engine/Tier3" unique_id=-2093606013]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_engine/Tier3/Info" unique_id=-2093610528]
+layout_mode = 2
+text = "T3"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_engine/Tier3/Info" unique_id=-2093614006]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_engine/Tier3/Info" unique_id=-2093614491]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector3" type="ColorRect" parent="Viewport/Scroll/Rows/Row_engine" unique_id=-2093619124]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier4" type="Button" parent="Viewport/Scroll/Rows/Row_engine" unique_id=-2093620139]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_engine_3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_engine_3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_engine_3")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_engine_3")
+theme_override_styles/focus = SubResource("StyleBoxFlat_engine_3")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_engine/Tier4" unique_id=-2093621968]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_engine/Tier4/Info" unique_id=-2093626744]
+layout_mode = 2
+text = "T4"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_engine/Tier4/Info" unique_id=-2093627251]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_engine/Tier4/Info" unique_id=-2093631979]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector4" type="ColorRect" parent="Viewport/Scroll/Rows/Row_engine" unique_id=-2093636776]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier5" type="Button" parent="Viewport/Scroll/Rows/Row_engine" unique_id=-2093640026]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_engine_4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_engine_4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_engine_4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_engine_4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_engine_4")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_engine/Tier5" unique_id=-2093640433]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_engine/Tier5/Info" unique_id=-2093642245]
+layout_mode = 2
+text = "T5"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_engine/Tier5/Info" unique_id=-2093642627]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_engine/Tier5/Info" unique_id=-2093647188]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Row_acceleration" type="HBoxContainer" parent="Viewport/Scroll/Rows" unique_id=-2093648279]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderChip" type="PanelContainer" parent="Viewport/Scroll/Rows/Row_acceleration" unique_id=-2093650652]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_header_acceleration")
+
+[node name="Box" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_acceleration/HeaderChip" unique_id=-2093654086]
+layout_mode = 2
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_acceleration/HeaderChip/Box" unique_id=-2093655268]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "ACCELERATION"
+label_settings = SubResource("LabelSettings_header_name")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="Viewport/Scroll/Rows/Row_acceleration/HeaderChip/Box" unique_id=-2093659698]
+layout_mode = 2
+text = "0 / 5"
+label_settings = SubResource("LabelSettings_header_progress")
+horizontal_alignment = 1
+
+[node name="Tier1" type="Button" parent="Viewport/Scroll/Rows/Row_acceleration" unique_id=-2093660663]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_acceleration_0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_acceleration_0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_acceleration_0")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_acceleration_0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_acceleration_0")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_acceleration/Tier1" unique_id=-2093665340]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_acceleration/Tier1/Info" unique_id=-2093667868]
+layout_mode = 2
+text = "T1"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_acceleration/Tier1/Info" unique_id=-2093672458]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_acceleration/Tier1/Info" unique_id=-2093673939]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector1" type="ColorRect" parent="Viewport/Scroll/Rows/Row_acceleration" unique_id=-2093674784]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier2" type="Button" parent="Viewport/Scroll/Rows/Row_acceleration" unique_id=-2093679549]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_acceleration_1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_acceleration_1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_acceleration_1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_acceleration_1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_acceleration_1")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_acceleration/Tier2" unique_id=-2093684229]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_acceleration/Tier2/Info" unique_id=-2093685769]
+layout_mode = 2
+text = "T2"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_acceleration/Tier2/Info" unique_id=-2093688820]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_acceleration/Tier2/Info" unique_id=-2093689619]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector2" type="ColorRect" parent="Viewport/Scroll/Rows/Row_acceleration" unique_id=-2093694107]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier3" type="Button" parent="Viewport/Scroll/Rows/Row_acceleration" unique_id=-2093694622]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_acceleration_2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_acceleration_2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_acceleration_2")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_acceleration_2")
+theme_override_styles/focus = SubResource("StyleBoxFlat_acceleration_2")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_acceleration/Tier3" unique_id=-2093699246]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_acceleration/Tier3/Info" unique_id=-2093699735]
+layout_mode = 2
+text = "T3"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_acceleration/Tier3/Info" unique_id=-2093701423]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_acceleration/Tier3/Info" unique_id=-2093705490]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector3" type="ColorRect" parent="Viewport/Scroll/Rows/Row_acceleration" unique_id=-2093709846]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier4" type="Button" parent="Viewport/Scroll/Rows/Row_acceleration" unique_id=-2093713349]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_acceleration_3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_acceleration_3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_acceleration_3")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_acceleration_3")
+theme_override_styles/focus = SubResource("StyleBoxFlat_acceleration_3")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_acceleration/Tier4" unique_id=-2093715923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_acceleration/Tier4/Info" unique_id=-2093719738]
+layout_mode = 2
+text = "T4"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_acceleration/Tier4/Info" unique_id=-2093724535]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_acceleration/Tier4/Info" unique_id=-2093728248]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector4" type="ColorRect" parent="Viewport/Scroll/Rows/Row_acceleration" unique_id=-2093731211]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier5" type="Button" parent="Viewport/Scroll/Rows/Row_acceleration" unique_id=-2093733667]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_acceleration_4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_acceleration_4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_acceleration_4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_acceleration_4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_acceleration_4")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_acceleration/Tier5" unique_id=-2093735703]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_acceleration/Tier5/Info" unique_id=-2093737176]
+layout_mode = 2
+text = "T5"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_acceleration/Tier5/Info" unique_id=-2093739176]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_acceleration/Tier5/Info" unique_id=-2093739847]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Row_handling" type="HBoxContainer" parent="Viewport/Scroll/Rows" unique_id=-2093744553]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderChip" type="PanelContainer" parent="Viewport/Scroll/Rows/Row_handling" unique_id=-2093747013]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_header_handling")
+
+[node name="Box" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_handling/HeaderChip" unique_id=-2093751316]
+layout_mode = 2
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_handling/HeaderChip/Box" unique_id=-2093755372]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "HANDLING"
+label_settings = SubResource("LabelSettings_header_name")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="Viewport/Scroll/Rows/Row_handling/HeaderChip/Box" unique_id=-2093758186]
+layout_mode = 2
+text = "0 / 5"
+label_settings = SubResource("LabelSettings_header_progress")
+horizontal_alignment = 1
+
+[node name="Tier1" type="Button" parent="Viewport/Scroll/Rows/Row_handling" unique_id=-2093761863]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_handling_0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_handling_0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_handling_0")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_handling_0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_handling_0")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_handling/Tier1" unique_id=-2093764222]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_handling/Tier1/Info" unique_id=-2093769211]
+layout_mode = 2
+text = "T1"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_handling/Tier1/Info" unique_id=-2093769811]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_handling/Tier1/Info" unique_id=-2093770779]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector1" type="ColorRect" parent="Viewport/Scroll/Rows/Row_handling" unique_id=-2093774973]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier2" type="Button" parent="Viewport/Scroll/Rows/Row_handling" unique_id=-2093778399]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_handling_1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_handling_1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_handling_1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_handling_1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_handling_1")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_handling/Tier2" unique_id=-2093779751]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_handling/Tier2/Info" unique_id=-2093782554]
+layout_mode = 2
+text = "T2"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_handling/Tier2/Info" unique_id=-2093783800]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_handling/Tier2/Info" unique_id=-2093787806]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector2" type="ColorRect" parent="Viewport/Scroll/Rows/Row_handling" unique_id=-2093791261]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier3" type="Button" parent="Viewport/Scroll/Rows/Row_handling" unique_id=-2093791583]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_handling_2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_handling_2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_handling_2")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_handling_2")
+theme_override_styles/focus = SubResource("StyleBoxFlat_handling_2")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_handling/Tier3" unique_id=-2093792219]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_handling/Tier3/Info" unique_id=-2093796791]
+layout_mode = 2
+text = "T3"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_handling/Tier3/Info" unique_id=-2093801486]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_handling/Tier3/Info" unique_id=-2093804057]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector3" type="ColorRect" parent="Viewport/Scroll/Rows/Row_handling" unique_id=-2093806844]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier4" type="Button" parent="Viewport/Scroll/Rows/Row_handling" unique_id=-2093809713]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_handling_3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_handling_3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_handling_3")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_handling_3")
+theme_override_styles/focus = SubResource("StyleBoxFlat_handling_3")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_handling/Tier4" unique_id=-2093814583]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_handling/Tier4/Info" unique_id=-2093818652]
+layout_mode = 2
+text = "T4"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_handling/Tier4/Info" unique_id=-2093823403]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_handling/Tier4/Info" unique_id=-2093827141]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector4" type="ColorRect" parent="Viewport/Scroll/Rows/Row_handling" unique_id=-2093827705]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier5" type="Button" parent="Viewport/Scroll/Rows/Row_handling" unique_id=-2093828472]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_handling_4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_handling_4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_handling_4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_handling_4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_handling_4")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_handling/Tier5" unique_id=-2093830684]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_handling/Tier5/Info" unique_id=-2093834568]
+layout_mode = 2
+text = "T5"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_handling/Tier5/Info" unique_id=-2093835101]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_handling/Tier5/Info" unique_id=-2093835599]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Row_brakes" type="HBoxContainer" parent="Viewport/Scroll/Rows" unique_id=-2093838136]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderChip" type="PanelContainer" parent="Viewport/Scroll/Rows/Row_brakes" unique_id=-2093842871]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_header_brakes")
+
+[node name="Box" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_brakes/HeaderChip" unique_id=-2093846522]
+layout_mode = 2
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_brakes/HeaderChip/Box" unique_id=-2093848854]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "BRAKES"
+label_settings = SubResource("LabelSettings_header_name")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="Viewport/Scroll/Rows/Row_brakes/HeaderChip/Box" unique_id=-2093852015]
+layout_mode = 2
+text = "0 / 3"
+label_settings = SubResource("LabelSettings_header_progress")
+horizontal_alignment = 1
+
+[node name="Tier1" type="Button" parent="Viewport/Scroll/Rows/Row_brakes" unique_id=-2093854858]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_brakes_0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_brakes_0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_brakes_0")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_brakes_0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_brakes_0")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_brakes/Tier1" unique_id=-2093855043]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_brakes/Tier1/Info" unique_id=-2093858826]
+layout_mode = 2
+text = "T1"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_brakes/Tier1/Info" unique_id=-2093861738]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_brakes/Tier1/Info" unique_id=-2093863115]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector1" type="ColorRect" parent="Viewport/Scroll/Rows/Row_brakes" unique_id=-2093864075]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier2" type="Button" parent="Viewport/Scroll/Rows/Row_brakes" unique_id=-2093868120]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_brakes_1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_brakes_1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_brakes_1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_brakes_1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_brakes_1")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_brakes/Tier2" unique_id=-2093868603]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_brakes/Tier2/Info" unique_id=-2093870391]
+layout_mode = 2
+text = "T2"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_brakes/Tier2/Info" unique_id=-2093872746]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_brakes/Tier2/Info" unique_id=-2093873806]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector2" type="ColorRect" parent="Viewport/Scroll/Rows/Row_brakes" unique_id=-2093875835]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier3" type="Button" parent="Viewport/Scroll/Rows/Row_brakes" unique_id=-2093879095]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_brakes_2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_brakes_2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_brakes_2")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_brakes_2")
+theme_override_styles/focus = SubResource("StyleBoxFlat_brakes_2")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_brakes/Tier3" unique_id=-2093882298]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_brakes/Tier3/Info" unique_id=-2093886366]
+layout_mode = 2
+text = "T3"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_brakes/Tier3/Info" unique_id=-2093887027]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_brakes/Tier3/Info" unique_id=-2093888390]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Row_tires" type="HBoxContainer" parent="Viewport/Scroll/Rows" unique_id=-2093892070]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderChip" type="PanelContainer" parent="Viewport/Scroll/Rows/Row_tires" unique_id=-2093895361]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_header_tires")
+
+[node name="Box" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_tires/HeaderChip" unique_id=-2093899863]
+layout_mode = 2
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_tires/HeaderChip/Box" unique_id=-2093902140]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "TIRES"
+label_settings = SubResource("LabelSettings_header_name")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="Viewport/Scroll/Rows/Row_tires/HeaderChip/Box" unique_id=-2093903262]
+layout_mode = 2
+text = "0 / 3"
+label_settings = SubResource("LabelSettings_header_progress")
+horizontal_alignment = 1
+
+[node name="Tier1" type="Button" parent="Viewport/Scroll/Rows/Row_tires" unique_id=-2093906789]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_tires_0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tires_0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tires_0")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tires_0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tires_0")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_tires/Tier1" unique_id=-2093911297]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_tires/Tier1/Info" unique_id=-2093913578]
+layout_mode = 2
+text = "T1"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_tires/Tier1/Info" unique_id=-2093916981]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_tires/Tier1/Info" unique_id=-2093919921]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector1" type="ColorRect" parent="Viewport/Scroll/Rows/Row_tires" unique_id=-2093923038]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier2" type="Button" parent="Viewport/Scroll/Rows/Row_tires" unique_id=-2093924929]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_tires_1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tires_1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tires_1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tires_1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tires_1")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_tires/Tier2" unique_id=-2093926166]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_tires/Tier2/Info" unique_id=-2093926846]
+layout_mode = 2
+text = "T2"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_tires/Tier2/Info" unique_id=-2093928290]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_tires/Tier2/Info" unique_id=-2093929530]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector2" type="ColorRect" parent="Viewport/Scroll/Rows/Row_tires" unique_id=-2093931431]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier3" type="Button" parent="Viewport/Scroll/Rows/Row_tires" unique_id=-2093933343]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_tires_2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tires_2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tires_2")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tires_2")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tires_2")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_tires/Tier3" unique_id=-2093933442]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_tires/Tier3/Info" unique_id=-2093937415]
+layout_mode = 2
+text = "T3"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_tires/Tier3/Info" unique_id=-2093942242]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_tires/Tier3/Info" unique_id=-2093943736]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Row_turbo" type="HBoxContainer" parent="Viewport/Scroll/Rows" unique_id=-2093945889]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderChip" type="PanelContainer" parent="Viewport/Scroll/Rows/Row_turbo" unique_id=-2093948199]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_header_turbo")
+
+[node name="Box" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_turbo/HeaderChip" unique_id=-2093948233]
+layout_mode = 2
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_turbo/HeaderChip/Box" unique_id=-2093949427]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "TURBO"
+label_settings = SubResource("LabelSettings_header_name")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="Viewport/Scroll/Rows/Row_turbo/HeaderChip/Box" unique_id=-2093952860]
+layout_mode = 2
+text = "0 / 3"
+label_settings = SubResource("LabelSettings_header_progress")
+horizontal_alignment = 1
+
+[node name="Tier1" type="Button" parent="Viewport/Scroll/Rows/Row_turbo" unique_id=-2093957240]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_turbo_0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_turbo_0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_turbo_0")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_turbo_0")
+theme_override_styles/focus = SubResource("StyleBoxFlat_turbo_0")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_turbo/Tier1" unique_id=-2093960265]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_turbo/Tier1/Info" unique_id=-2093965261]
+layout_mode = 2
+text = "T1"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_turbo/Tier1/Info" unique_id=-2093969901]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_turbo/Tier1/Info" unique_id=-2093972512]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector1" type="ColorRect" parent="Viewport/Scroll/Rows/Row_turbo" unique_id=-2093973541]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier2" type="Button" parent="Viewport/Scroll/Rows/Row_turbo" unique_id=-2093977764]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_turbo_1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_turbo_1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_turbo_1")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_turbo_1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_turbo_1")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_turbo/Tier2" unique_id=-2093978207]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_turbo/Tier2/Info" unique_id=-2093981948]
+layout_mode = 2
+text = "T2"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_turbo/Tier2/Info" unique_id=-2093986530]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_turbo/Tier2/Info" unique_id=-2093989745]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="Connector2" type="ColorRect" parent="Viewport/Scroll/Rows/Row_turbo" unique_id=-2093993006]
+custom_minimum_size = Vector2(20, 6)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5, 0.5, 0.5, 0.35)
+
+[node name="Tier3" type="Button" parent="Viewport/Scroll/Rows/Row_turbo" unique_id=-2093996275]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_turbo_2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_turbo_2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_turbo_2")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_turbo_2")
+theme_override_styles/focus = SubResource("StyleBoxFlat_turbo_2")
+
+[node name="Info" type="VBoxContainer" parent="Viewport/Scroll/Rows/Row_turbo/Tier3" unique_id=-2093999504]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="Viewport/Scroll/Rows/Row_turbo/Tier3/Info" unique_id=-2094000353]
+layout_mode = 2
+text = "T3"
+label_settings = SubResource("LabelSettings_tier_num")
+
+[node name="Spacer" type="Control" parent="Viewport/Scroll/Rows/Row_turbo/Tier3/Info" unique_id=-2094004298]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PriceLabel" type="Label" parent="Viewport/Scroll/Rows/Row_turbo/Tier3/Info" unique_id=-2094007579]
+layout_mode = 2
+text = "$0"
+label_settings = SubResource("LabelSettings_tier_price")
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="." unique_id=1475213399]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03
+anchor_top = 0.88
+anchor_right = 0.5
+anchor_bottom = 0.895
+theme_override_font_sizes/font_size = 14
+text = "Drag or scroll to browse"
+
+[node name="BackButton" type="Button" parent="." unique_id=850319798]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03
+anchor_top = 0.9
+anchor_right = 0.14
+anchor_bottom = 0.97
+theme = ExtResource("3_theme")
+text = "Back"
+
+[node name="MoneyLabel" type="Label" parent="." unique_id=636238623]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.54800004
+anchor_top = 0.020000001
+anchor_right = 0.98300004
+anchor_bottom = 0.164
+offset_left = 0.8399658
+offset_top = 0.3999977
+offset_right = 0.6398926
+offset_bottom = -0.120010376
+text = "$0"
+label_settings = SubResource("LabelSettings_5cnb2")
+horizontal_alignment = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=945305272]
+visible = false
+z_index = -4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.45882353, 0.7254902, 0.9490196, 1)
